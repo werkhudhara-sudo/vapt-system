@@ -1,0 +1,85 @@
+[10-Dec-2025 13:03:56 Asia/Jakarta] PHP Warning:  include(../app/views/error.php): Failed to open stream: No such file or directory in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:03:56 Asia/Jakarta] PHP Warning:  include(): Failed opening '../app/views/error.php' for inclusion (include_path='.:/usr/share/php') in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:11:35 Asia/Jakarta] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'profile_picture' in 'field list' in /var/www/vapt-system/app/lib/Database.php:33
+Stack trace:
+#0 /var/www/vapt-system/app/lib/Database.php(33): mysqli->prepare()
+#1 /var/www/vapt-system/app/lib/Auth.php(10): Database->query()
+#2 /var/www/vapt-system/app/controllers/AuthController.php(17): Auth->login()
+#3 /var/www/vapt-system/public/index.php(89): AuthController->login()
+#4 {main}
+  thrown in /var/www/vapt-system/app/lib/Database.php on line 33
+[10-Dec-2025 13:11:35 Asia/Jakarta] PHP Warning:  include(../app/views/error.php): Failed to open stream: No such file or directory in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:11:35 Asia/Jakarta] PHP Warning:  include(): Failed opening '../app/views/error.php' for inclusion (include_path='.:/usr/share/php') in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:12:35 Asia/Jakarta] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'profile_picture' in 'field list' in /var/www/vapt-system/app/lib/Database.php:33
+Stack trace:
+#0 /var/www/vapt-system/app/lib/Database.php(33): mysqli->prepare()
+#1 /var/www/vapt-system/app/lib/Auth.php(10): Database->query()
+#2 /var/www/vapt-system/app/controllers/AuthController.php(17): Auth->login()
+#3 /var/www/vapt-system/public/index.php(89): AuthController->login()
+#4 {main}
+  thrown in /var/www/vapt-system/app/lib/Database.php on line 33
+[10-Dec-2025 13:12:57 Asia/Jakarta] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'profile_picture' in 'field list' in /var/www/vapt-system/app/lib/Database.php:33
+Stack trace:
+#0 /var/www/vapt-system/app/lib/Database.php(33): mysqli->prepare()
+#1 /var/www/vapt-system/app/lib/Auth.php(10): Database->query()
+#2 /var/www/vapt-system/app/controllers/AuthController.php(17): Auth->login()
+#3 /var/www/vapt-system/public/index.php(89): AuthController->login()
+#4 {main}
+  thrown in /var/www/vapt-system/app/lib/Database.php on line 33
+[10-Dec-2025 13:20:46 Asia/Jakarta] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'last_login' in 'field list' in /var/www/vapt-system/app/lib/Database.php:33
+Stack trace:
+#0 /var/www/vapt-system/app/lib/Database.php(33): mysqli->prepare()
+#1 /var/www/vapt-system/app/lib/Auth.php(21): Database->query()
+#2 /var/www/vapt-system/app/controllers/AuthController.php(17): Auth->login()
+#3 /var/www/vapt-system/public/index.php(89): AuthController->login()
+#4 {main}
+  thrown in /var/www/vapt-system/app/lib/Database.php on line 33
+[10-Dec-2025 13:23:19 Asia/Jakarta] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'last_login' in 'field list' in /var/www/vapt-system/app/lib/Auth.php:29
+Stack trace:
+#0 /var/www/vapt-system/app/lib/Auth.php(29): mysqli->prepare()
+#1 /var/www/vapt-system/app/controllers/AuthController.php(17): Auth->login()
+#2 /var/www/vapt-system/public/index.php(89): AuthController->login()
+#3 {main}
+  thrown in /var/www/vapt-system/app/lib/Auth.php on line 29
+[10-Dec-2025 13:24:09 Asia/Jakarta] PHP Warning:  include(../app/views/error.php): Failed to open stream: No such file or directory in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:24:09 Asia/Jakarta] PHP Warning:  include(): Failed opening '../app/views/error.php' for inclusion (include_path='.:/usr/share/php') in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:24:52 Asia/Jakarta] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'last_login' in 'field list' in /var/www/vapt-system/app/lib/Auth.php:29
+Stack trace:
+#0 /var/www/vapt-system/app/lib/Auth.php(29): mysqli->prepare()
+#1 /var/www/vapt-system/app/controllers/AuthController.php(17): Auth->login()
+#2 /var/www/vapt-system/public/index.php(89): AuthController->login()
+#3 {main}
+  thrown in /var/www/vapt-system/app/lib/Auth.php on line 29
+[10-Dec-2025 13:29:03 Asia/Jakarta] PHP Warning:  include(../app/views/error.php): Failed to open stream: No such file or directory in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:29:03 Asia/Jakarta] PHP Warning:  include(): Failed opening '../app/views/error.php' for inclusion (include_path='.:/usr/share/php') in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:29:24 Asia/Jakarta] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'vapt_system.proposals' doesn't exist in /var/www/vapt-system/app/lib/Database.php:29
+Stack trace:
+#0 /var/www/vapt-system/app/lib/Database.php(29): mysqli->prepare()
+#1 /var/www/vapt-system/app/models/ProposalModel.php(165): Database->query()
+#2 /var/www/vapt-system/app/controllers/DashboardController.php(11): ProposalModel->getDashboardStats()
+#3 /var/www/vapt-system/public/index.php(89): DashboardController->index()
+#4 {main}
+  thrown in /var/www/vapt-system/app/lib/Database.php on line 29
+[10-Dec-2025 13:34:46 Asia/Jakarta] PHP Warning:  include(../app/views/error.php): Failed to open stream: No such file or directory in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:34:46 Asia/Jakarta] PHP Warning:  include(): Failed opening '../app/views/error.php' for inclusion (include_path='.:/usr/share/php') in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:35:47 Asia/Jakarta] PHP Warning:  include(../app/views/error.php): Failed to open stream: No such file or directory in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:35:47 Asia/Jakarta] PHP Warning:  include(): Failed opening '../app/views/error.php' for inclusion (include_path='.:/usr/share/php') in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:36:10 Asia/Jakarta] PHP Warning:  include(../app/views/error.php): Failed to open stream: No such file or directory in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:36:10 Asia/Jakarta] PHP Warning:  include(): Failed opening '../app/views/error.php' for inclusion (include_path='.:/usr/share/php') in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:36:28 Asia/Jakarta] PHP Warning:  include(../app/views/error.php): Failed to open stream: No such file or directory in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:36:28 Asia/Jakarta] PHP Warning:  include(): Failed opening '../app/views/error.php' for inclusion (include_path='.:/usr/share/php') in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:36:48 Asia/Jakarta] PHP Warning:  include(../app/views/error.php): Failed to open stream: No such file or directory in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:36:48 Asia/Jakarta] PHP Warning:  include(): Failed opening '../app/views/error.php' for inclusion (include_path='.:/usr/share/php') in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:36:50 Asia/Jakarta] PHP Warning:  include(../app/views/error.php): Failed to open stream: No such file or directory in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:36:50 Asia/Jakarta] PHP Warning:  include(): Failed opening '../app/views/error.php' for inclusion (include_path='.:/usr/share/php') in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:37:11 Asia/Jakarta] PHP Warning:  include(../app/views/error.php): Failed to open stream: No such file or directory in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:37:11 Asia/Jakarta] PHP Warning:  include(): Failed opening '../app/views/error.php' for inclusion (include_path='.:/usr/share/php') in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:37:32 Asia/Jakarta] PHP Warning:  include(../app/views/error.php): Failed to open stream: No such file or directory in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:37:32 Asia/Jakarta] PHP Warning:  include(): Failed opening '../app/views/error.php' for inclusion (include_path='.:/usr/share/php') in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:38:03 Asia/Jakarta] PHP Warning:  include(../app/views/error.php): Failed to open stream: No such file or directory in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 13:38:03 Asia/Jakarta] PHP Warning:  include(): Failed opening '../app/views/error.php' for inclusion (include_path='.:/usr/share/php') in /var/www/vapt-system/app/lib/Helper.php on line 10
+[10-Dec-2025 15:56:33 Asia/Jakarta] API Request received: {"company_name":"Zentara","contact_person":"Toni","job_title":"IT Support","email":"toni@mail.com","phone":"+620888122345","address":"jakarta","scope":["web"],"methodology":"greybox","requirements":"","timeline":"next week"}
+[10-Dec-2025 17:01:23 Asia/Jakarta] PHP Deprecated:  urlencode(): Passing null to parameter #1 ($string) of type string is deprecated in /var/www/vapt-system/app/views/profile/index.php on line 8
+[10-Dec-2025 17:01:23 Asia/Jakarta] PHP Deprecated:  str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated in /var/www/vapt-system/app/views/profile/index.php on line 40
+[10-Dec-2025 17:01:25 Asia/Jakarta] PHP Deprecated:  urlencode(): Passing null to parameter #1 ($string) of type string is deprecated in /var/www/vapt-system/app/views/profile/index.php on line 8
+[10-Dec-2025 17:01:25 Asia/Jakarta] PHP Deprecated:  str_replace(): Passing null to parameter #3 ($subject) of type array|string is deprecated in /var/www/vapt-system/app/views/profile/index.php on line 40

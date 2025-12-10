@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAPT Pre-Engagement Questionnaire</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --iot: #9b59b6;
+            --scada: #16a085;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+            margin-bottom: 0;
+        }
+        
+        .questionnaire-container {
+            background: white;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .section {
+            padding: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-header {
+            background: var(--light);
+            padding: 1rem 2rem;
+            margin: 0 -2rem 1.5rem -2rem;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .section-header.iot {
+            border-left-color: var(--iot);
+        }
+        
+        .section-header.scada {
+            border-left-color: var(--scada);
+        }
+        
+        .section-header h2 {
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .checkbox-group, .radio-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+        
+        .checkbox-group input, .radio-group input {
+            margin-right: 0.5rem;
+        }
+        
+        .info-box {
+            background: #e8f4fd;
+            border-left: 4px solid var(--secondary);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.9rem;
+        }
+        
+        .info-box.iot {
+            background: #f4e8fd;
+            border-left-color: var(--iot);
+        }
+        
+        .info-box.scada {
+            background: #e8fdf4;
+            border-left-color: var(--scada);
+        }
+        
+        .btn {
+            padding: 0.8rem 1.5rem;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-success {
+            background: var(--success);
+        }
+        
+        .btn-success:hover {
+            background: #27ae60;
+        }
+        
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+        
+        .dynamic-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: end;
+        }
+        
+        .dynamic-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        .remove-btn {
+            background: var(--accent);
+            padding: 0.8rem;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            height: fit-content;
+        }
+        
+        .scope-item {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .scope-item.iot {
+            border-left-color: var(--iot);
+        }
+        
+        .scope-item.scada {
+            border-left-color: var(--scada);
+        }
+        
+        .required::after {
+            content: " *";
+            color: var(--accent);
+        }
+        
+        #submission-status {
+            display: none;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 6px;
+        }
+        
+        .status-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        @media (max-width: 768px) {
+            .dynamic-row {
+                flex-direction: column;
+            }
+            
+            .section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>VAPT Pre-Engagement Questionnaire</h1>
+            <p>Comprehensive scoping for accurate security testing estimates</p>
+        </header>
+        
+        <div class="questionnaire-container">
+            <div id="submission-status"></div>
+            
+            <form id="vaptQuestionnaire">
+                <!-- Client Information Section -->
+                <div class="section">
+                    <div class="section-header">
+                        <h2>Client Information</h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="required">Company Name</label>
+                        <input type="text" name="company_name" class="form-control" placeholder="Enter full company name" required>
+                    </div>
+                    
+                    <div class="dynamic-row">
+                        <div class="form-group">
+                            <label class="required">Primary Contact Person</label>
+                            <input type="text" name="contact_person" class="form-control" placeholder="Full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="required">Job Title</label>
+                            <input type="text" name="job_title" class="form-control" placeholder="e.g., CISO, IT Manager" required>
+                        </div>
+                    </div>
+                    
+                    <div class="dynamic-row">
+                        <div class="form-group">
+                            <label class="required">Email Address</label>
+                            <input type="email" name="email" class="form-control" placeholder="contact@company.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="required">Phone Number</label>
+                            <input type="tel" name="phone" class="form-control" placeholder="+62 XXX XXX XXXX" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Company Address</label>
+                        <textarea name="address" class="form-control" placeholder="Full company address including city and postal code"></textarea>
+                    </div>
+                </div>
+                
+                <!-- Engagement Overview Section -->
+                <div class="section">
+                    <div class="section-header">
+                        <h2>Engagement Overview</h2>
+                    </div>
+                    
+                    <div class="info-box">
+                        <strong>Why we ask:</strong> Understanding your compliance needs and testing objectives helps us tailor our approach to meet your specific requirements.
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="required">Testing Scope</label>
+                        <div class="checkbox-group">
+                            <input type="checkbox" name="scope[]" id="scope-web" value="web">
+                            <label for="scope-web">Web Applications</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" name="scope[]" id="scope-mobile" value="mobile">
+                            <label for="scope-mobile">Mobile Applications (iOS/Android)</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" name="scope[]" id="scope-network" value="network">
+                            <label for="scope-network">Network & Infrastructure</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" name="scope[]" id="scope-iot" value="iot">
+                            <label for="scope-iot">IoT Devices & Infrastructure</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" name="scope[]" id="scope-scada" value="scada">
+                            <label for="scope-scada">SCADA/ICS Systems</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="required">Testing Methodology</label>
+                        <div class="radio-group">
+                            <input type="radio" name="methodology" id="method-blackbox" value="blackbox" required>
+                            <label for="method-blackbox"><strong>Black Box</strong> - No prior knowledge (simulates external attacker)</label>
+                        </div>
+                        <div class="radio-group">
+                            <input type="radio" name="methodology" id="method-whitebox" value="whitebox">
+                            <label for="method-whitebox"><strong>White Box</strong> - Full knowledge & source code access</label>
+                        </div>
+                        <div class="radio-group">
+                            <input type="radio" name="methodology" id="method-greybox" value="greybox">
+                            <label for="method-greybox"><strong>Grey Box</strong> - Limited knowledge (simulates insider threat)</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Additional Information -->
+                <div class="section">
+                    <div class="section-header">
+                        <h2>Additional Information</h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Special Requirements or Constraints</label>
+                        <textarea name="requirements" class="form-control" placeholder="Any specific testing constraints, compliance requirements, or special considerations"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Preferred Testing Timeline</label>
+                        <input type="text" name="timeline" class="form-control" placeholder="e.g., Within 2 weeks, Next month, etc.">
+                    </div>
+                </div>
+                
+                <!-- Submission -->
+                <div class="section" style="text-align: center; background: #f8f9fa;">
+                    <button type="submit" class="btn btn-success btn-block" style="max-width: 300px; margin: 0 auto;" id="submitBtn">
+                        Submit Questionnaire
+                    </button>
+                    <p style="margin-top: 1rem; color: #666;">
+                        Upon submission, we'll provide a detailed scoping document and quotation within 24 hours.
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('vaptQuestionnaire').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.textContent;
+            
+            // Disable submit button
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+            
+            // Collect form data
+            const formData = new FormData(form);
+            const data = {};
+            
+            for (let [key, value] of formData.entries()) {
+                if (key === 'scope[]') {
+                    if (!data['scope']) data['scope'] = [];
+                    data['scope'].push(value);
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            const statusDiv = document.getElementById('submission-status');
+            
+            try {
+                console.log('Submitting data:', data);
+                
+                const response = await fetch('/api/questionnaire/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                console.log('Response status:', response.status);
+                
+                // Check if response is JSON
+                const contentType = response.headers.get('content-type');
+                if (!contentType || !contentType.includes('application/json')) {
+                    const text = await response.text();
+                    throw new Error(`Server returned non-JSON: ${text.substring(0, 100)}`);
+                }
+                
+                const result = await response.json();
+                console.log('Response data:', result);
+                
+                if (result.success) {
+                    statusDiv.className = 'status-success';
+                    statusDiv.innerHTML = `
+                        <h4>Thank You!</h4>
+                        <p>${result.message}</p>
+                        <p><strong>Reference ID:</strong> ${result.reference_id}</p>
+                        <p>We will contact you within 24 hours.</p>
+                    `;
+                    
+                    // Reset form
+                    form.reset();
+                } else {
+                    statusDiv.className = 'status-error';
+                    statusDiv.innerHTML = `
+                        <h4>Submission Error</h4>
+                        <p>${result.message || 'There was an error submitting your form.'}</p>
+                        ${result.error ? `<small>Error details: ${result.error}</small>` : ''}
+                    `;
+                }
+                
+                statusDiv.style.display = 'block';
+                
+                // Scroll to status message
+                statusDiv.scrollIntoView({ behavior: 'smooth' });
+                
+            } catch (error) {
+                console.error('Submission error:', error);
+                
+                statusDiv.className = 'status-error';
+                statusDiv.innerHTML = `
+                    <h4>Submission Error</h4>
+                    <p>${error.message || 'Unable to submit the form. Please try again.'}</p>
+                    <small>If this persists, please contact us directly.</small>
+                `;
+                statusDiv.style.display = 'block';
+                statusDiv.scrollIntoView({ behavior: 'smooth' });
+            } finally {
+                // Re-enable submit button
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }
+        });
+        
+        // Test the API on page load to ensure it's working
+        window.addEventListener('load', async () => {
+            try {
+                const response = await fetch('/api/test');
+                if (response.ok) {
+                    console.log('API test endpoint is working');
+                } else {
+                    console.warn('API test endpoint returned:', response.status);
+                }
+            } catch (error) {
+                console.warn('API test failed:', error.message);
+            }
+        });
+    </script>
+</body>
+</html>

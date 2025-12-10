@@ -1,0 +1,99 @@
+<?php
+session_start();
+
+require_once '../app/config/config.php';
+require_once '../app/lib/Database.php';
+require_once '../app/lib/Auth.php';
+require_once '../app/lib/Helper.php';
+
+// Autoload controllers and models
+spl_autoload_register(function($className) {
+    $paths = [
+        '../app/controllers/',
+        '../app/models/',
+        '../app/lib/'
+    ];
+    
+    foreach ($paths as $path) {
+        $file = $path . $className . '.php';
+        if (file_exists($file)) {
+            require_once $file;
+            return;
+        }
+    }
+});
+
+// Handle routing
+$request = $_SERVER['REQUEST_URI'];
+$request = str_replace('/index.php', '', $request);
+$request = parse_url($request, PHP_URL_PATH);
+
+// Define routes
+$routes = [
+    '/' => ['controller' => 'AuthController', 'action' => 'login', 'auth' => false],
+    '/login' => ['controller' => 'AuthController', 'action' => 'login', 'auth' => false],
+    '/logout' => ['controller' => 'AuthController', 'action' => 'logout', 'auth' => true],
+    '/dashboard' => ['controller' => 'DashboardController', 'action' => 'index', 'auth' => true],
+    '/proposals' => ['controller' => 'ProposalController', 'action' => 'index', 'auth' => true],
+    '/proposals/create' => ['controller' => 'ProposalController', 'action' => 'create', 'auth' => true],
+    '/proposals/view/(\d+)' => ['controller' => 'ProposalController', 'action' => 'view', 'auth' => true],
+    '/clients' => ['controller' => 'ClientController', 'action' => 'index', 'auth' => true],
+    '/questionnaire' => ['controller' => 'QuestionnaireController', 'action' => 'index', 'auth' => true],
+    '/scoping-calculator' => ['controller' => 'ScopingController', 'action' => 'index', 'auth' => true],
+    '/profile' => ['controller' => 'ProfileController', 'action' => 'index', 'auth' => true],
+    '/users' => ['controller' => 'UserController', 'action' => 'index', 'auth' => true],
+    '/pricing' => ['controller' => 'PricingController', 'action' => 'index', 'auth' => true],
+    '/api/questionnaire/submit' => ['controller' => 'ApiController', 'action' => 'submitQuestionnaire', 'auth' => false]
+            '/api/questionnaire/get/(\d+)' => ['controller' => 'ApiController', 'action' => 'getSubmission', 'auth' => false],
+];
+
+// Find matching route
+$matchedRoute = null;
+$params = [];
+
+foreach ($routes as $route => $routeConfig) {
+    $pattern = '#^' . preg_replace('/\\\:([a-zA-Z0-9_]+)/', '(?P<$1>[a-zA-Z0-9_]+)', preg_quote($route)) . '$#';
+    
+    if (preg_match($pattern, $request, $matches)) {
+        $matchedRoute = $routeConfig;
+        $params = array_filter($matches, 'is_string', ARRAY_FILTER_USE_KEY);
+        break;
+    }
+}
+
+// Check authentication if route requires it
+if ($matchedRoute && $matchedRoute['auth']) {
+    $auth = new Auth();
+    if (!$auth->isLoggedIn()) {
+        header('Location: /login');
+        exit;
+    }
+    
+    // Check role permissions
+    $userRole = $_SESSION['user_role'] ?? '';
+    $allowedRoles = ['admin', 'sales_manager', 'sales_lead', 'sales_rep'];
+    
+    if (!in_array($userRole, $allowedRoles)) {
+        Helper::redirect('/login');
+    }
+}
+
+// Execute controller action
+if ($matchedRoute) {
+    $controllerName = $matchedRoute['controller'];
+    $actionName = $matchedRoute['action'];
+    
+    if (class_exists($controllerName)) {
+        $controller = new $controllerName();
+        
+        if (method_exists($controller, $actionName)) {
+            call_user_func_array([$controller, $actionName], $params);
+        } else {
+            Helper::showError('Action not found');
+        }
+    } else {
+        Helper::showError('Controller not found');
+    }
+} else {
+    Helper::showError('Page not found', 404);
+}
